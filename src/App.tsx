@@ -1,26 +1,52 @@
 import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Dashboard from './pages/Dashboard';
+import Students from './pages/Students';
+import Teachers from './pages/Teachers';
+import Homepage from './pages/Homepage';
+import FormationPage from './pages/FormationPage'; // ✅ import your formation page
+import ServicesPage from './pages/ServicesPage'; // ✅ import your services page
+import ContactPage from './pages/ContactPage';  // ✅ import your contact page
+import InscriptionPage from './pages/InscriptionPage';  // ✅ import your inscription page
 
-function App() {
+import AdminDashboard from './pages/AdminDashboard';  // ✅ import your admindashboard page
+import VisaServices from './pages/VisaServices';      // ✅ import your visa-services page
+
+const App: React.FC = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        {/* Homepage / root */}
+        <Route path="/" element={<Homepage />} />
+
+        {/* Formation page */}
+        <Route path="/formations" element={<FormationPage />} />
+
+        {/* Services Page */}
+        <Route path="/services" element={<ServicesPage />} />  
+
+        {/* Contact Page */}
+        <Route path="/contact" element={<ContactPage />} />
+
+        {/* Inscription Page */}
+        <Route path="/inscription" element={<InscriptionPage />} />
+
+        {/* AdminDashboard Page */}
+        <Route path="/admindashboard" element={<AdminDashboard />} />
+
+        {/* VisaServices Page */}
+        <Route path="/visa-services" element={<VisaServices />} />
+
+        {/* Other pages */}
+        <Route path="/students" element={<Students />} />
+        <Route path="/teachers" element={<Teachers />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+
+        {/* Optional: catch-all redirect to homepage */}
+        {/* <Route path="*" element={<Homepage />} /> */}
+      </Routes>
+    </Router>
   );
-}
+};
 
 export default App;
