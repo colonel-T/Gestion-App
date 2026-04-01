@@ -275,7 +275,7 @@ const Homepage: React.FC = () => {
     </Grid>
               <Grid sx={{ width: { xs: '100%', md: '50%' }, ml: { md: 1 } }}>
             <video
-              src="/assets/home/preview.mp4"
+              src="/assets/home/preview (1) (1).mp4"
               controls
               style={{
                 width: '100%',
