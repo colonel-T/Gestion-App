@@ -1,6 +1,5 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Dashboard from './pages/Dashboard';
 import Students from './pages/Students';
 import Teachers from './pages/Teachers';
 import Homepage from './pages/Homepage';
@@ -11,6 +10,7 @@ import InscriptionPage from './pages/InscriptionPage';  // ✅ import your inscr
 
 import AdminDashboard from './pages/AdminDashboard';  // ✅ import your admindashboard page
 import VisaServices from './pages/VisaServices';      // ✅ import your visa-services page
+import Login from './pages/Login';      // ✅ import your Login page
 
 const App: React.FC = () => {
   return (
@@ -37,10 +37,13 @@ const App: React.FC = () => {
         {/* VisaServices Page */}
         <Route path="/visa-services" element={<VisaServices />} />
 
+        {/* Login Page */}
+        <Route path="/login" element={<Login />} />
+
         {/* Other pages */}
         <Route path="/students" element={<Students />} />
         <Route path="/teachers" element={<Teachers />} />
-        <Route path="/dashboard" element={<Dashboard />} />
+
 
         {/* Optional: catch-all redirect to homepage */}
         {/* <Route path="*" element={<Homepage />} /> */}
